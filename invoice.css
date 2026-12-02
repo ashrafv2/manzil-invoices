@@ -14,3 +14,16 @@
 @media print{.paper img.stamp{width:42mm;height:auto}.paper .sums .amount-col{width:24mm}.paper .sums .currency-col{width:7mm}}
 
 .paper .qr{width:145px;min-width:145px;color:#111;font-size:9px;line-height:1.6}.paper .qr svg{display:block;width:145px;height:145px;background:#fff;shape-rendering:crispEdges}@media print{.paper .qr{width:38mm;min-width:38mm}.paper .qr svg{width:38mm;height:38mm}}
+
+/* Layout aligned with the reference invoice: split date / number block and Plex Arabic type. */
+.paper,.paper-header h2,.paper h1{font-family:'IBM Plex Sans Arabic',Arial,sans-serif}
+.paper .info tr.meta td{padding:4px 9px;border-bottom:0}
+.paper .meta-grid{display:grid;grid-template-columns:1fr 1fr}
+.paper .meta-half{display:grid;grid-template-columns:auto 1fr auto;column-gap:14px;align-items:start}
+.paper .meta-half+.meta-half{border-right:1px solid #bdcde0;padding-right:9px;margin-right:9px}
+.paper .meta-half>span{text-align:center}
+.paper .meta-half>.en{text-align:left}
+/* On-screen preview sits outside <main>; keep it clear of the fixed sidebar. */
+@media screen{.invoice-preview #invoicePaper{margin-right:calc(235px + 42px);margin-left:42px}}
+@media screen and (max-width:1100px){.invoice-preview #invoicePaper{margin-right:calc(185px + 22px);margin-left:22px}}
+@media screen and (max-width:650px){.invoice-preview #invoicePaper{margin:15px;padding:12px;overflow-x:auto}}
