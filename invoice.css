@@ -29,3 +29,7 @@
 @media screen and (max-width:650px){.invoice-preview #invoicePaper{margin:15px;padding:12px;overflow-x:auto}}
 .paper .draft-mark{text-align:center;color:#a33;border:1px dashed #a33;border-radius:6px;padding:4px;margin:-14px auto 18px;max-width:300px;font-weight:700}
 .locked-note{background:#fff7e6;border:1px solid #f0d9a8;color:#7a5a12;border-radius:8px;padding:10px 14px;margin-bottom:16px}
+.customer-picker{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin-bottom:18px;padding:14px;background:#f6f8f5;border-radius:8px}
+.customer-picker button{color:var(--green);white-space:nowrap}
+@media(max-width:650px){.customer-picker{grid-template-columns:1fr}}
+#customerRows td:first-child{min-width:170px}#customerRows td input{min-width:110px}
