@@ -63,6 +63,17 @@ function creditCheck(){
 }
 function nextNumber(kind){const prefix=kind==='credit'?'CN-':'INV-',re=new RegExp('^'+prefix+'(\\d+)$');return prefix+String(Math.max(0,...data.invoices.filter(x=>(x.kind||'invoice')===kind&&x.id!==editId).map(x=>+(re.exec(x.number)||[])[1]||0))+1).padStart(4,'0')}
 
+// A new (unsaved) document keeps the number given when the form was reset. If invoices
+// were added since (import, another document issued), that number may now be taken.
+function fixStaleNumber(){
+  if(editId)return false;
+  const n=$('number').value.trim();
+  if(!n||!data.invoices.some(x=>x.number===n))return false;
+  $('number').value=nextNumber(ctx.kind);return true;
+}
+const baseRefresh=refresh;
+refresh=function(){baseRefresh();fixStaleNumber()};
+
 // ---------- reset / open hooks ----------
 const baseReset=reset;
 reset=function(){baseReset();if(!$('dueDate').value)$('dueDate').value=$('date').value;if(!$('invoiceTime').value)$('invoiceTime').value=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Riyadh',hour12:false});ctx={kind:'invoice'};$('creditReason').value='';$('peopleText').value=defaultPeopleText();updateUi()};
@@ -86,6 +97,7 @@ $('invoiceRows').addEventListener('click',e=>{
 const baseSave=$('save').onclick;
 function saveDoc(){
   if(locked()){const o=doc();o.status=$('status').value;o.includeStamp=$('includeStamp').checked;o.includeQr=$('includeQr').checked;if(persist()){$('saveState').textContent='تم حفظ حالة السداد';refresh();toast('تم تحديث حالة السداد')}return true}
+  if(fixStaleNumber())toast('رقم الفاتورة كان مستخدمًا، فأُعطيت الرقم '+$('number').value+'.');
   if(!creditCheck())return false;
   baseSave();
   if(!(editId&&$('saveState').textContent==='تم حفظ آخر التعديلات'))return false;
@@ -96,6 +108,7 @@ function saveDoc(){
 $('save').onclick=()=>{if(saveDoc()&&!locked())$('saveState').textContent='تم حفظ المسودة'};
 function issue(){
   if(locked())return true;
+  fixStaleNumber();
   if(!valid()||!creditCheck())return false;
   if(!$('dueDate').value)return toast('أدخل تاريخ الاستحقاق.'),false;
   const expected=nextNumber(ctx.kind),typed=$('number').value.trim();
