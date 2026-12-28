@@ -140,7 +140,7 @@ function createCredit(id){
   if($('saveState').textContent.includes('غير محفوظة')&&!confirm('توجد تعديلات غير محفوظة. تجاهلها وإنشاء إشعار دائن؟'))return;
   reset();
   ctx={kind:'credit',refId:orig.id,refNumber:orig.number};
-  ['customer','phone','address','people','customerTax','discount','tax'].forEach(f=>$(f).value=orig[f]??'');
+  ['customer','phone','address','people','customerTax','discount','tax','poNumber','project'].forEach(f=>{if($(f))$(f).value=orig[f]??''});
   $('peopleText').value=peopleTextOf(orig);
   $('includePeople').checked=orig.includePeople!==false;
   $('number').value=nextNumber('credit');$('notes').value='';

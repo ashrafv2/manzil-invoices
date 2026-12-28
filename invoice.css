@@ -33,3 +33,39 @@
 .customer-picker button{color:var(--green);white-space:nowrap}
 @media(max-width:650px){.customer-picker{grid-template-columns:1fr}}
 #customerRows td:first-child{min-width:170px}#customerRows td input{min-width:110px}
+
+/* Saudi invoice extras: amount in words, payment details, signature block. */
+.settings-sub{grid-column:1/-1;margin:14px 0 0;font-size:14px;color:var(--green);border-top:1px solid var(--line);padding-top:16px}
+.paper .amount-words{margin-top:12px;padding:8px 10px;background:#f5f8fb;border:1px solid #bdcde0;border-radius:4px}
+.paper .payment{margin-top:12px;border:1px solid #bdcde0;border-radius:4px;padding:8px 10px;break-inside:avoid}
+.paper .pay-title{font-weight:700;margin-bottom:6px}
+.paper .pay-title small,.paper .pay-label small,.paper .sig-head small{font-weight:400;color:#555;font-size:10px}
+.paper .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.paper .pay-grid>div{display:flex;gap:8px;justify-content:space-between;border-bottom:1px dotted #d4dde8;padding:2px 0}
+.paper .pay-label{color:#333;font-weight:600;white-space:nowrap}
+.paper .signoff{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:18px;break-inside:avoid}
+.paper .signature{min-width:220px;line-height:1.8}
+.paper .sig-head{font-weight:700}
+.paper .sig-title{color:#444}
+.paper .sig-line{margin-top:26px;border-top:1px solid #333;padding-top:3px;width:200px;font-size:11px;color:#444}
+.paper .signoff img.stamp{margin:0;width:150px}
+@media print{.paper .signoff img.stamp{width:38mm}}
+/* Keep a typical invoice (with payment details and signature) on one A4 page. */
+@media print{
+  @page{size:A4;margin:10mm 10mm}
+  .paper{line-height:1.4}
+  .paper-header{padding:4px 0 10px}
+  .paper-header img{width:88px;height:88px}
+  .paper h1{font-size:24px;margin:10px 0 12px}
+  .paper .draft-mark{margin:-6px auto 10px}
+  .paper .info{margin-bottom:12px}
+  .paper .items th{padding:6px 4px}
+  .paper .items td{padding:6px 4px}
+  .paper .bottom{margin-top:8px}
+  .paper .qr{width:30mm;min-width:30mm}.paper .qr svg{width:30mm;height:30mm}
+  .paper .amount-words,.paper .payment{margin-top:8px;padding:6px 10px}
+  .paper .paper-notes{margin-top:8px}
+  .paper .signoff{margin-top:10px}
+  .paper .sig-line{margin-top:14px}
+  .paper .signoff img.stamp{width:32mm}
+}
